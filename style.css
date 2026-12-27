@@ -1,0 +1,796 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #243c50;
+    --secondary: #365b70;
+    --accent: #c5a66b;
+    --background: #f2f5f7;
+    --white: #ffffff;
+    --text: #263746;
+    --muted: #82909b;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard {
+    width: 100%;
+    height: 100vh;
+    padding: 28px 42px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* رأس الشاشة */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    padding: 18px 28px;
+    border-radius: 18px;
+    border-right: 6px solid var(--accent);
+    box-shadow: 0 4px 18px rgba(30, 55, 71, 0.06);
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    background: var(--primary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.identity h1 {
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.identity p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.datetime {
+    text-align: left;
+}
+
+#clock {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+    direction: ltr;
+}
+
+#date {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* الترحيب */
+
+.welcome-section {
+    min-height: 145px;
+    background: linear-gradient(110deg, #243c50, #456b7c);
+    color: white;
+    border-radius: 20px;
+    padding: 25px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-label {
+    color: #e5c98f;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.welcome-section h2 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.welcome-section p {
+    color: #d6e0e6;
+    font-size: 15px;
+}
+
+.welcome-decoration {
+    font-size: 110px;
+    color: rgba(255, 255, 255, 0.12);
+    padding-left: 45px;
+}
+
+/* الإحصائيات */
+
+.statistics-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.statistics-section h2 {
+    font-size: 17px;
+    color: var(--primary);
+    padding-right: 10px;
+    border-right: 4px solid var(--accent);
+}
+
+.statistics-section h2 {
+    font-size: 19px;
+    color: var(--primary);
+    padding-right: 12px;
+    border-right: 4px solid var(--accent);
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 190px);
+    justify-content: start;
+    gap: 15px;
+}
+
+.stat-card {
+    background: var(--white);
+    min-height: 65px;
+    height: 65px;
+    border-radius: 12px;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #e9edf0;
+    box-shadow: 0 3px 12px rgba(30, 55, 71, 0.04);
+    transition: transform 0.25s ease;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card strong {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    color: var(--primary);
+    font-size: 29px;
+    font-weight: bold;
+}
+
+/* التذييل */
+
+.dashboard-footer {
+    margin-top: auto;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 8px;
+}
+
+.dashboard-footer span {
+    color: var(--accent);
+    padding: 0 8px;
+}
+
+/* الشاشات الأصغر */
+
+@media (max-width: 1100px) {
+    .dashboard {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .identity h1 {
+        font-size: 21px;
+    }
+
+    .statistics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card span {
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+}
+/* ضبط الشاشة التلفزيونية */
+@media (min-width: 1101px) and (min-height: 800px) {
+
+    .dashboard {
+        padding: 20px 35px 12px;
+        gap: 13px;
+    }
+
+    .dashboard-header {
+        padding: 12px 24px;
+    }
+
+    .welcome-section {
+        min-height: 125px;
+        padding: 18px 30px;
+    }
+
+    .welcome-section h2 {
+        font-size: 24px;
+        margin: 8px 0;
+    }
+
+    .statistics-section {
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-height: 85px;
+        padding: 12px 18px;
+    }
+
+    .dashboard-footer {
+        padding: 3px;
+    }
+}
+.logo-image {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+/* توزيع الإحصائيات ومعرض الصور */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 25px;
+    direction: rtl;
+    align-items: stretch;
+}
+
+.stats-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* معرض الصور */
+
+.slideshow {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e9edf0;
+    box-shadow: 0 4px 15px rgba(30, 55, 71, 0.06);
+
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-width: 0;
+}
+
+.slideshow-image {
+    height: 270px;
+    overflow: hidden;
+    background: #e9edf0;
+}
+
+.slideshow-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+.slideshow-image img.fade {
+    opacity: 0;
+}
+
+.slide-caption {
+    padding: 20px 22px 10px;
+    text-align: right;
+}
+
+.slide-caption h3 {
+    color: #243c50;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.slide-caption p {
+    color: #82909b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: auto;
+    padding: 15px;
+}
+
+.slide-dots button {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background: #d5dce1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slide-dots button.active {
+    width: 25px;
+    border-radius: 10px;
+    background: #c5a66b;
+}
+/* إعادة تنظيم بطاقات الإحصائيات */
+
+.stats-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+/* تقليل عرض البطاقات وتجميعها */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 170px);
+    justify-content: start;
+    gap: 12px;
+}
+
+/* أبعاد البطاقات */
+
+.stat-card {
+    width: 170px;
+    height: 95px;
+    min-height: 95px;
+    padding: 12px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* حجم النص والأرقام */
+
+.stat-card span {
+    font-size: 12px;
+}
+
+.stat-card strong {
+    font-size: 24px;
+}
+
+/* تقارب عناوين الأقسام */
+
+.statistics-section {
+    gap: 8px;
+}
+
+.statistics-section h2 {
+    font-size: 17px;
+}
+/* تصغير مساحة الترحيب */
+
+.welcome-section {
+    min-height: 100px;
+    height: 100px;
+    padding: 12px 28px;
+    border-radius: 16px;
+}
+
+.welcome-section h2 {
+    font-size: 21px;
+    margin: 6px 0;
+}
+
+.welcome-section p {
+    font-size: 13px;
+}
+
+.welcome-label {
+    font-size: 13px;
+}
+
+.welcome-decoration {
+    font-size: 75px;
+}
+.stats-column {
+    gap: 10px;
+}
+
+.statistics-section {
+    gap: 5px;
+}
+
+.statistics-section h2 {
+    font-size: 16px;
+}
+
+.statistics-grid {
+    gap: 9px;
+}
+
+.stat-card {
+    height: 85px;
+    min-height: 85px;
+}
+.slideshow-image {
+    height: 320px;
+}
+
+.slideshow-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+/* إعدادات انتقال الصور */
+
+.slideshow-image {
+    overflow: hidden;
+}
+
+.slideshow-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* النمط الأول: الانزلاق */
+
+.effect-slide .slide-out {
+    animation: slideOutRight 0.5s ease forwards;
+}
+
+.effect-slide .slide-in {
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* النمط الثاني: التلاشي */
+
+.effect-fade .slide-out {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+.effect-fade .slide-in {
+    animation: fadeIn 0.7s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* النمط الثالث: التكبير */
+
+.effect-zoom .slide-out {
+    animation: zoomOut 0.5s ease forwards;
+}
+
+.effect-zoom .slide-in {
+    animation: zoomIn 0.8s ease forwards;
+}
+
+@keyframes zoomOut {
+    to {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(1.15);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* هوية الجمعية الرئيسية */
+
+.identity-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.main-organization {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #82909b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.association-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.identity-text h1 {
+    font-size: 25px;
+    color: var(--primary);
+    margin: 0;
+}
+
+.identity-text p {
+    font-size: 13px;
+    margin: 0;
+}
+/* ترتيب هوية الجمعية والمركز */
+
+.identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+    margin: 0;
+}
+
+/* هوية الجمعية - أعلى اليمين */
+
+.main-organization {
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    font-size: 15px;
+    margin: 0;
+    transform: none;
+}
+
+/* شعار الجمعية */
+
+.association-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* هوية المركز - في الوسط */
+
+.identity-text {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: auto;
+}
+
+.identity-text h1 {
+    font-size: 25px;
+    text-align: center;
+}
+
+.identity-text p {
+    text-align: center;
+}
+/* إعادة ترتيب رأس الشاشة */
+
+.dashboard-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* حاوية الهويتين */
+.identity {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: block;
+}
+
+/* هوية الجمعية: الزاوية العلوية اليمنى */
+.main-organization {
+    position: absolute;
+    top: 10px;
+    right: 22px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    font-size: 13px;
+    font-weight: bold;
+    color: #82909b;
+
+    transform: none;
+}
+
+/* شعار الجمعية */
+.association-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* هوية المركز: منتصف الشريط */
+.center-identity {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    white-space: nowrap;
+}
+
+/* شعار المركز */
+.logo-image {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 12px;
+    position: static;
+    transform: none;
+}
+
+/* اسم المركز */
+.identity-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: right;
+    gap: 5px;
+}
+
+.identity-text h1 {
+    font-size: 26px;
+    color: var(--primary);
+    margin: 0;
+}
+
+.identity-text p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* إبقاء الساعة أمام العناصر */
+.datetime {
+    position: relative;
+    z-index: 2;
+}
+/* تثبيت الساعة في الجهة اليسرى */
+.datetime {
+    position: relative;
+    z-index: 5;
+    margin-right: auto;
+    margin-left: 0;
+    text-align: left;
+}
+.main-organization span {
+    color: #323f47;       /* لون أغمق */
+    font-weight: 400;     /* خط أنحف */
+    font-size: 13px;
+}
+/* تقليل المسافات في وصف معرض الصور */
+
+.slide-caption {
+    padding-top: 5px;
+    padding-bottom: 3px;
+    margin: 0;
+}
+
+.slide-caption h3 {
+    margin: 0 0 3px 0;
+    line-height: 1.3;
+}
+
+.slide-caption p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.slideshow-image {
+    margin-bottom: 0;
+}
+.identity-text p {
+    transform: translateX(-30px);
+}
