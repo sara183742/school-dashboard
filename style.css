@@ -408,7 +408,7 @@ body {
 /* حجم النص والأرقام */
 
 .stat-card span {
-    font-size: 12px;
+    font-size: 15px;
 }
 
 .stat-card strong {
@@ -951,6 +951,7 @@ body {
     object-fit: contain;
     display: block;
     margin-right: -12px;
+    margin-top: 5px;
 }
 /* تكبير هوية المركز في المنتصف */
 .center-identity {
